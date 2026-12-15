@@ -3,6 +3,7 @@ import { connectDB } from "./config/db.js";
 import { env } from "./config/env.js";
 import authRoutes from "./routes/auth.routes.js"
 import userRoutes from "./routes/user.routes.js"
+import postRoutes from "./routes/post.routes.js"
 import multer from "multer";
 
 const app = express();
@@ -21,6 +22,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes) //http://localhost:5000/api/auth/register
 app.use("/api/user", userRoutes) //http://localhost:5000/api/user/me
+app.use("/api/posts", postRoutes) //http://localhost:5000/api/posts
 
 //404 handler
 app.use((req, res)=>{
